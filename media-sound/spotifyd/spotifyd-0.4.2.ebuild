@@ -233,8 +233,8 @@ CRATES="
 	open@5.3.3
 	openssl-macros@0.1.1
 	openssl-probe@0.1.6
-	openssl-sys@0.9.111
-	openssl@0.10.75
+	openssl-sys@0.9.115
+	openssl@0.10.79
 	option-ext@0.2.0
 	owo-colors@4.2.3
 	parking_lot@0.12.5
@@ -489,10 +489,18 @@ DEPEND="alsa? ( media-libs/alsa-lib
 	jack? ( virtual/jack )
 "
 RDEPEND="${DEPEND}"
-BDEPEND="virtual/pkgconfig"
+# aws-lc-sys generates its bindings with libclang and builds with cmake on
+# arches other than amd64 and arm64
+BDEPEND="virtual/pkgconfig
+	!amd64? ( !arm64? (
+		dev-build/cmake
+		llvm-core/clang
+	) )
+"
 
 PATCHES=(
 	"${FILESDIR}/${P}-no-logging.patch"
+	"${FILESDIR}/${P}-openssl-4.patch"
 )
 
 QA_FLAGS_IGNORED="usr/bin/spotifyd"
