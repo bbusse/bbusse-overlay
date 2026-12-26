@@ -64,6 +64,10 @@ BDEPEND="
 # rust does not use *FLAGS from make.conf, silence portage warning
 QA_FLAGS_IGNORED="usr/bin/${PN}"
 
+# gaol, the content process sandbox, has no riscv64 support. Leave it out as
+# servo does on arm64
+PATCHES=( "${FILESDIR}/${P}-riscv64-no-gaol.patch" )
+
 src_prepare() {
 	default
 
