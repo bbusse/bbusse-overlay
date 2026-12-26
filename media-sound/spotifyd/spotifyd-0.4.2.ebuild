@@ -465,7 +465,7 @@ CRATES="
 	zerovec@0.11.5
 "
 
-inherit cargo systemd
+inherit cargo flag-o-matic systemd
 
 #COMMIT=
 DESCRIPTION="A Spotify daemon"
@@ -520,6 +520,9 @@ src_configure() {
 }
 
 src_compile() {
+	# aws-lc builds with -Werror, glibc 2.43 makes memchr() keep const
+	append-cflags -Wno-error=discarded-qualifiers
+
 	# cc-rs
 	export CFLAGS CXXFLAGS
 	cargo_src_compile
